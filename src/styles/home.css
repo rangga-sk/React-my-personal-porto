@@ -1,0 +1,368 @@
+/* ===== Perhentian: dipakai bersama versi 3D dan 2D ===== */
+.stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 40px) var(--gutter) 40px;
+}
+
+.stop__panel {
+  width: min(100%, 530px, 45vw);
+}
+
+.stop[data-side='right'] .stop__panel {
+  margin-left: auto;
+}
+
+.intro__name {
+  margin-left: -0.04em;
+  font-size: clamp(48px, 6.2vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.intro__lead {
+  margin-top: 26px;
+  font-weight: 600;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.4;
+}
+
+.intro__note {
+  margin-top: 12px;
+}
+
+.intro__hint {
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.actions .btn {
+  padding-inline: 18px;
+}
+
+.job__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+
+.job__head h3 {
+  font-size: 24px;
+}
+
+.job__head span {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.toolkit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 6px;
+}
+
+.toolkit li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.toolkit svg {
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--yellow);
+  transition: transform 0.2s;
+}
+
+.toolkit li:nth-child(4n + 2) svg {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.toolkit li:nth-child(4n + 3) svg {
+  background: var(--sky);
+}
+
+.toolkit li:nth-child(4n) svg {
+  background: var(--navy);
+  color: var(--yellow);
+}
+
+.toolkit li:hover svg {
+  transform: translateY(-4px);
+}
+
+.project__title {
+  margin-bottom: 12px;
+  font-size: clamp(27px, 2.7vw, 38px);
+}
+
+.project-stops .stack-list {
+  margin-top: 20px;
+}
+
+.contact__title {
+  font-size: clamp(42px, 5vw, 72px);
+}
+
+.label--yellow .label__row > p {
+  margin: 16px 0 24px;
+}
+
+/* ===== Tombol perjalanan ===== */
+.stop__back {
+  margin-top: 16px;
+  box-shadow: 0 10px 24px rgb(13 27 76 / 0.14);
+}
+
+.ride-stop {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  box-shadow: 0 12px 30px rgb(13 27 76 / 0.28);
+}
+
+/* ===== Versi 3D ===== */
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100lvh;
+  background: var(--yellow);
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.6s;
+}
+
+.world[data-ready='true'] {
+  opacity: 1;
+}
+
+/* Alas sewarna tanah: tidak terlihat, tapi menjaga teks terbaca saat adegan diputar. */
+.home--3d .stop--intro .stop__panel {
+  box-sizing: content-box;
+  margin: -24px;
+  padding: 24px;
+  background: var(--yellow);
+}
+
+/* Halaman meneruskan pointer ke kanvas; hanya isi panel yang menangkapnya. */
+.home--3d .stop {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home--3d .label,
+.home--3d .btn {
+  pointer-events: auto;
+}
+
+.home--3d .stop + .stop,
+.home--3d .stop + .project-stops {
+  margin-top: 110vh;
+}
+
+.home--3d .project-stops .stop + .stop {
+  margin-top: 55vh;
+}
+
+.home--3d .project-stops + .stop {
+  margin-top: 110vh;
+}
+
+/* ===== Versi 2D ===== */
+.home--2d .stop {
+  gap: clamp(24px, 5vw, 80px);
+  padding-bottom: 92px;
+}
+
+.home--2d .stop[data-side='right'] {
+  flex-direction: row-reverse;
+}
+
+.home--2d .stop[data-side='right'] .stop__panel {
+  margin-left: 0;
+}
+
+.home--2d .stop__panel {
+  flex: 0 1 530px;
+}
+
+.home--2d .stop__art {
+  flex: 1 1 0;
+  align-self: flex-end;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+
+.home--2d .stop[data-ground='intro'] {
+  background: var(--yellow);
+}
+
+.home--2d .stop[data-ground='project'] {
+  background: var(--night);
+}
+
+.home--2d .stop[data-ground='experience'] {
+  background: var(--blue);
+}
+
+.home--2d .stop[data-ground='toolkit'] {
+  background: #e4eeff;
+}
+
+.home--2d .stop[data-ground='contact'] {
+  background: #8fd0ff;
+}
+
+/* Jalan yang menyambung di dasar setiap bagian. */
+.home--2d .stop::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 24px;
+  border-top: 4px dashed var(--white);
+}
+
+.home--2d .stop::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 52px;
+  background: #2b3a73;
+}
+
+.home--2d .stop__art {
+  z-index: 2;
+  margin-bottom: -40px;
+}
+
+.flat {
+  width: 100%;
+  max-width: 760px;
+  max-height: 74svh;
+  overflow: visible;
+}
+
+.flat__truck {
+  animation: drive 5s ease-in-out infinite alternate;
+}
+
+.flat__pin {
+  animation: hover-pin 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-26px);
+  }
+  to {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes hover-pin {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+
+/* ===== Layar sempit ===== */
+@media (max-width: 899px) {
+  .stop__panel {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .stop[data-side='right'] .stop__panel {
+    margin-inline: auto;
+  }
+
+  /* Adegan di setengah atas layar, panel menyusul di bawahnya. */
+  .home--3d .stop {
+    align-items: flex-start;
+    padding-top: 50svh;
+  }
+
+  .home--3d .stop--intro {
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+
+  .home--3d .stop--intro .stop__panel {
+    box-sizing: border-box;
+    max-width: none;
+    margin-block: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    width: calc(100% + 2 * var(--gutter));
+    padding: 28px var(--gutter);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--yellow);
+  }
+
+  .home--3d .stop + .stop,
+  .home--3d .stop + .project-stops,
+  .home--3d .project-stops + .stop {
+    margin-top: 45vh;
+  }
+
+  .home--3d .project-stops .stop + .stop {
+    margin-top: 25vh;
+  }
+
+  .home--2d .stop,
+  .home--2d .stop[data-side='right'] {
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .home--2d .stop:not(.stop--intro) {
+    padding-top: 56px;
+    scroll-margin-top: 40px;
+  }
+
+  .home--2d .stop__panel {
+    flex: none;
+  }
+
+  .home--2d .stop__art {
+    flex: none;
+    align-self: stretch;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .toolkit li {
+    font-size: 13px;
+  }
+}

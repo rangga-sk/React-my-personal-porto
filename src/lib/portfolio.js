@@ -48,20 +48,27 @@ export function normalizeAbout(raw = {}) {
     entry && { school: clean(entry.name), major: clean(entry.jurusan), period: clean(entry.date) };
 
   return {
-    description: clean(raw.aboutdesc) ?? '',
-    photo: addr.img_profile ?? '',
     location: [home.kecamatan, home.kota, home.provinsi].map(clean).filter(Boolean).join(', '),
     education: [education(addr.kuliah), education(addr.smk)].filter(Boolean),
   };
 }
 
+const isPlaceholder = (item) => /coming soon/i.test(item.judul ?? '');
+
 export function normalizeExperience(raw = {}) {
-  return (raw.data ?? []).map((item) => ({
-    role: clean(item.judul) ?? '',
-    period: clean(item.date_range) ?? '',
-    description: clean(item.desc) ?? '',
-    skills: toTextList(item.skills),
-  }));
+  return (raw.data ?? [])
+    .filter((item) => !isPlaceholder(item))
+    .map((item) => ({
+      role: clean(item.judul) ?? '',
+      period: clean(item.date_range) ?? '',
+      description: clean(item.desc) ?? '',
+      skills: toTextList(item.skills),
+    }));
+}
+
+// data-profile/5-flag: { flagger: "3" } menyalakan versi 3D, nilai lain berarti 2D.
+export function parseMode(raw = {}) {
+  return Number(raw.flagger) === 3 ? '3d' : '2d';
 }
 
 export function normalizeProject(raw = {}) {
@@ -94,9 +101,4 @@ export function mergeProjects(remote = [], local = []) {
     bySlug.set(key, { ...bySlug.get(key), ...raw });
   });
   return [...bySlug.values()].map(normalizeProject);
-}
-
-// Gabungan skill unik dari seluruh pengalaman kerja, untuk ditampilkan sebagai toolkit.
-export function collectSkills(experience = []) {
-  return [...new Set(experience.flatMap((item) => item.skills))];
 }

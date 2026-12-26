@@ -28,13 +28,15 @@ export default function ProjectGallery({ images, title }) {
         ))}
       </ul>
 
-      <Lightbox
-        images={images}
-        index={activeIndex}
-        title={title}
-        onClose={close}
-        onChange={setActiveIndex}
-      />
+      {activeIndex !== null && (
+        <Lightbox
+          images={images}
+          index={activeIndex}
+          title={title}
+          onClose={close}
+          onChange={setActiveIndex}
+        />
+      )}
     </>
   );
 }

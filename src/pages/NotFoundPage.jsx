@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import Gem from '../components/ui/Gem';
 import { ArrowLeft } from '../components/ui/Icons';
 
 export default function NotFoundPage({
@@ -9,15 +8,12 @@ export default function NotFoundPage({
   backLabel = 'Back to home',
 }) {
   return (
-    <main className="page status-screen">
-      <div className="status-screen__box">
-        <Gem />
-        <h1 className="section-title">{title}</h1>
-        <p>{message}</p>
-        <Link to={backTo} className="btn btn--primary">
-          <ArrowLeft /> {backLabel}
-        </Link>
-      </div>
+    <main className="status-screen">
+      <h1>{title}</h1>
+      <p>{message}</p>
+      <Link to={backTo} className="btn btn--primary">
+        <ArrowLeft /> {backLabel}
+      </Link>
     </main>
   );
 }

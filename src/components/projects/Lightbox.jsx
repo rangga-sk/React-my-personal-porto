@@ -1,94 +1,51 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Close } from '../ui/Icons';
 
 export default function Lightbox({ images, index, title, onClose, onChange }) {
-  const isOpen = index !== null;
-  const closeRef = useRef(null);
+  const dialogRef = useRef(null);
   const total = images.length;
 
+  // <dialog> bawaan browser sudah mengurus fokus, tombol Escape, dan latar yang tidak aktif.
   useEffect(() => {
-    if (!isOpen) return undefined;
-    const previousFocus = document.activeElement;
+    dialogRef.current.showModal();
     document.body.classList.add('no-scroll');
-    closeRef.current?.focus();
-    return () => {
-      document.body.classList.remove('no-scroll');
-      previousFocus?.focus?.();
-    };
-  }, [isOpen]);
+    return () => document.body.classList.remove('no-scroll');
+  }, []);
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const handleKey = (event) => {
-      if (event.key === 'Escape') onClose();
-      if (event.key === 'ArrowRight') onChange((index + 1) % total);
-      if (event.key === 'ArrowLeft') onChange((index - 1 + total) % total);
-    };
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
-  }, [isOpen, index, total, onClose, onChange]);
-
-  const stop = (handler) => (event) => {
-    event.stopPropagation();
-    handler();
+  const step = (delta) => onChange((index + delta + total) % total);
+  const handleKey = (event) => {
+    if (event.key === 'ArrowRight') step(1);
+    if (event.key === 'ArrowLeft') step(-1);
   };
 
   return createPortal(
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} screenshot ${index + 1} of ${total}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
-          <button ref={closeRef} type="button" className="lightbox__btn lightbox__close" aria-label="Close" onClick={stop(onClose)}>
-            <Close />
+    <dialog
+      ref={dialogRef}
+      className="lightbox"
+      aria-label={`${title} screenshot ${index + 1} of ${total}`}
+      onClose={onClose}
+      onKeyDown={handleKey}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <img src={images[index]} alt={`${title} screenshot ${index + 1}`} />
+      <button type="button" className="lightbox__close" aria-label="Close" onClick={onClose}>
+        <Close />
+      </button>
+      {total > 1 && (
+        <>
+          <button type="button" className="lightbox__prev" aria-label="Previous image" onClick={() => step(-1)}>
+            <ChevronLeft />
           </button>
-
-          <motion.img
-            key={index}
-            src={images[index]}
-            alt={`${title} screenshot ${index + 1}`}
-            className="lightbox__img"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.25 }}
-            onClick={(event) => event.stopPropagation()}
-          />
-
-          {total > 1 && (
-            <>
-              <button
-                type="button"
-                className="lightbox__btn lightbox__prev"
-                aria-label="Previous image"
-                onClick={stop(() => onChange((index - 1 + total) % total))}
-              >
-                <ChevronLeft />
-              </button>
-              <button
-                type="button"
-                className="lightbox__btn lightbox__next"
-                aria-label="Next image"
-                onClick={stop(() => onChange((index + 1) % total))}
-              >
-                <ChevronRight />
-              </button>
-              <span className="lightbox__counter">
-                {index + 1} / {total}
-              </span>
-            </>
-          )}
-        </motion.div>
+          <button type="button" className="lightbox__next" aria-label="Next image" onClick={() => step(1)}>
+            <ChevronRight />
+          </button>
+          <span className="lightbox__counter">
+            {index + 1} / {total}
+          </span>
+        </>
       )}
-    </AnimatePresence>,
+    </dialog>,
     document.body,
   );
 }

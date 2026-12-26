@@ -34,6 +34,18 @@ export const ArrowUp = (props) => (
   </Icon>
 );
 
+export const Play = (props) => (
+  <Icon fill="currentColor" {...props}>
+    <path d="M7 5l12 7-12 7z" />
+  </Icon>
+);
+
+export const Stop = (props) => (
+  <Icon fill="currentColor" {...props}>
+    <path d="M7 7h10v10H7z" />
+  </Icon>
+);
+
 export const ChevronLeft = (props) => (
   <Icon {...props}>
     <path d="M15 18l-6-6 6-6" />
@@ -46,6 +58,12 @@ export const ChevronRight = (props) => (
   </Icon>
 );
 
+export const Check = (props) => (
+  <Icon strokeWidth="3" {...props}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Icon>
+);
+
 export const Close = (props) => (
   <Icon {...props}>
     <path d="M18 6L6 18M6 6l12 12" />
@@ -55,27 +73,6 @@ export const Close = (props) => (
 export const Menu = (props) => (
   <Icon {...props}>
     <path d="M4 7h16M4 12h16M4 17h10" />
-  </Icon>
-);
-
-export const MapPin = (props) => (
-  <Icon {...props}>
-    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
-    <circle cx="12" cy="9.5" r="2.5" />
-  </Icon>
-);
-
-export const GraduationCap = (props) => (
-  <Icon {...props}>
-    <path d="M2 9l10-5 10 5-10 5L2 9z" />
-    <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-  </Icon>
-);
-
-export const Briefcase = (props) => (
-  <Icon {...props}>
-    <rect x="3" y="7" width="18" height="13" rx="2" />
-    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
   </Icon>
 );
 
